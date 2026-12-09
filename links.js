@@ -27,22 +27,22 @@ window.MALACA = {
     activo: true,
     enfoque: true, // al entrar, la página se desliza sola hasta este bloque
     marca: { imagen: "img/ableton-para-la-educacion.png", texto: "Ableton para la educación" },
-    etiqueta: "Lista de espera",
+    etiqueta: "Últimos días",
     // {cambio} es el número que se tacha y se transforma (de -> a)
     titulo: "Ableton Live {cambio} Suite <em>a precio de locura</em>",
     cambio: { de: "12", a: "13" },
-    texto: "Compra y actualización están en lista de espera: llena el formulario para apartar tu lugar. <em>Pronto tendremos novedades.</em>",
+    texto: "Llenas el formulario y tu código llega al momento por correo y WhatsApp. <em>Válido hasta el 12 de diciembre.</em>",
     moneda: "USD",
     precios: [
-      { nombre: "Comprar", detalle: "Licencia completa", antes: 749, ahora: 168, estado: "Lista de espera", pide: "Apartar mi lugar" },
-      { nombre: "Actualizar", detalle: "Desde una Suite anterior", antes: 229, ahora: 90, estado: "Lista de espera", pide: "Apartar mi lugar" }
+      { nombre: "Comprar", detalle: "Licencia completa", antes: 749, ahora: 168, pide: "Pedir cupón" },
+      { nombre: "Actualizar", detalle: "Desde una Suite anterior", antes: 229, ahora: 90, pide: "Pedir cupón" }
     ],
     // Aviso con reloj, arriba del regalo (vacío = no se muestra)
     aviso: "",
     regalo: "Con Live 12 Suite, la actualización a <em>Live 13</em> va de regalo cuando salga.",
-    boton: "Apartar mi lugar",
+    boton: "Pedir mi cupón",
     url: "https://docs.google.com/forms/d/1UMLR9AyD76Nm3nsVW6y_z4GAAVff1n2fXrC73DL-hKo",
-    cierre: "", // sin cuenta regresiva mientras hay lista de espera
+    cierre: "2026-12-12T23:59:00-06:00",
     nota: "Para estudiantes de Latinoamérica que puedan comprobarlo. Aplican restricciones."
   },
 
