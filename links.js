@@ -35,7 +35,7 @@ window.MALACA = {
     moneda: "USD",
     precios: [
       { nombre: "Comprar", detalle: "Licencia completa", antes: 749, ahora: 168, pide: "Pedir cupón" },
-      { nombre: "Actualizar", detalle: "Desde una Suite anterior", antes: 229, ahora: 90, pide: "Pedir cupón" }
+      { nombre: "Actualizar", detalle: "Desde una Suite anterior", antes: 229, ahora: 90, aprox: true, pide: "Pedir cupón" }
     ],
     // Aviso con reloj, arriba del regalo (vacío = no se muestra)
     aviso: "",
