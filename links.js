@@ -4,7 +4,7 @@
 
   - Las fechas van así: "2026-12-04T23:59:00-06:00" (año-mes-día T hora, hora de CDMX).
   - Para apagar un bloque: activo: false.
-  - "destacado" se oculta solo cuando pasa su fecha de cierre.
+  - "destacado" cambia solo a "despues" cuando pasa su fecha de cierre (si no hay "despues", se oculta).
   - "evento" se oculta solo 3 horas después de su fecha.
   - Si una fecha queda vacía (""), el bloque se muestra sin cuenta regresiva ni fecha.
   - El último video de YouTube NO se edita aquí: se actualiza solo (ver video.json).
@@ -27,7 +27,7 @@ window.MALACA = {
     activo: true,
     enfoque: true, // al entrar, la página se desliza sola hasta este bloque
     marca: { imagen: "img/ableton-para-la-educacion.png", texto: "Ableton para la educación" },
-    etiqueta: "Últimos días",
+    etiqueta: "Último día",
     // {cambio} es el número que se tacha y se transforma (de -> a)
     titulo: "Ableton Live {cambio} Suite <em>a precio de locura</em>",
     cambio: { de: "12", a: "13" },
@@ -43,7 +43,19 @@ window.MALACA = {
     boton: "Pedir mi cupón",
     url: "https://docs.google.com/forms/d/1UMLR9AyD76Nm3nsVW6y_z4GAAVff1n2fXrC73DL-hKo",
     cierre: "2026-12-12T23:59:00-06:00",
-    nota: "Para estudiantes de Latinoamérica que puedan comprobarlo. Aplican restricciones."
+    nota: "Para estudiantes de Latinoamérica que puedan comprobarlo. Aplican restricciones.",
+
+    // Al llegar el cierre, el bloque cambia solo a esto (vacío = el bloque se oculta)
+    despues: {
+      etiqueta: "Lista de espera",
+      texto: "La promoción cerró. Llena el formulario para apartar tu lugar en la siguiente. <em>Pronto tendremos novedades.</em>",
+      precios: [
+        { nombre: "Comprar", detalle: "Licencia completa", antes: 749, ahora: 168, estado: "Lista de espera", pide: "Apartar mi lugar" },
+        { nombre: "Actualizar", detalle: "Desde una Suite anterior", antes: 229, ahora: 90, aprox: true, estado: "Lista de espera", pide: "Apartar mi lugar" }
+      ],
+      boton: "Apartar mi lugar",
+      cierre: ""
+    }
   },
 
   // Evento de la semana (apagado por ahora)

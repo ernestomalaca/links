@@ -203,6 +203,12 @@ h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
 
   // Destacado
   var f = D.destacado, cierre = f && fecha(f.cierre);
+  // Al pasar el cierre, si hay "despues", el bloque cambia solo (p. ej. a lista de espera)
+  if (f && cierre && cierre.getTime() <= ahora && f.despues) {
+    var g = {}; for (var k in f) g[k] = f[k];
+    for (var k2 in f.despues) g[k2] = f.despues[k2];
+    f = g; cierre = fecha(f.cierre);
+  }
   if (f && f.activo && !(cierre && cierre.getTime() <= ahora)) {
     h += '<section class="fuego" aria-label="Destacado">';
     if (f.marca && f.marca.imagen) h += '<div class="fuego-marca"><img src="' + esc(f.marca.imagen) + '" alt="' + esc(f.marca.texto) + '"></div>';
