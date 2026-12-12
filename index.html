@@ -144,6 +144,14 @@ h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
 @keyframes brillo{0%,100%{box-shadow:0 0 0 0 rgba(255,107,26,.6)}50%{box-shadow:0 0 48px 6px rgba(255,107,26,.6)}}
 @keyframes flama{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.15) rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.fuego,.punto::before,.flama{animation:none}*{transition:none!important}}
+.urge{background:var(--acento);color:var(--tinta);border-radius:18px;padding:14px 14px 12px;margin:0 -6px;animation:latido 1.6s ease-in-out infinite}
+.urge-t{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-bottom:10px}
+.urge-t .punto{width:8px;height:8px;border-radius:50%;background:var(--tinta);box-shadow:none;animation:none}
+.urge .cuenta{gap:6px;align-items:center}
+.urge .cuenta div{background:#FFFFFF;border:0;border-radius:12px;padding:10px 0 7px}
+.urge .cuenta b{font-size:34px}
+.urge .cuenta i{font-style:normal;font-size:28px;font-weight:800}
+@keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(255,107,26,.55)}50%{box-shadow:0 0 0 8px rgba(255,107,26,0)}}
 </style>
 </head>
 <body>
@@ -212,6 +220,10 @@ h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
   if (f && f.activo && !(cierre && cierre.getTime() <= ahora)) {
     h += '<section class="fuego" aria-label="Destacado">';
     if (f.marca && f.marca.imagen) h += '<div class="fuego-marca"><img src="' + esc(f.marca.imagen) + '" alt="' + esc(f.marca.texto) + '"></div>';
+    if (cierre) {
+      h += '<div class="urge"><div class="urge-t"><span class="punto"></span>Cierra hoy a las 11:59 p.m. (CDMX)</div>';
+      h += '<div class="cuenta" id="cuenta"><div class="cd-dias"><b id="cd">--</b><span>días</span></div><div><b id="ch">--</b><span>horas</span></div><i>:</i><div><b id="cm">--</b><span>min</span></div><i>:</i><div><b id="cs">--</b><span>seg</span></div></div></div>';
+    }
     h += '<div class="fuego-arriba"><div class="vivo"><span class="punto"></span>' + esc(f.etiqueta) + '</div>' + svg(ICONOS.flama, 28, 'flama') + '</div>';
     var tit = rico(f.titulo);
     if (f.cambio) tit = tit.replace('{cambio}', '<span class="cambio" role="text" aria-label="' + esc(f.cambio.a) + ' (antes ' + esc(f.cambio.de) + ')"><span class="de" aria-hidden="true">' + esc(f.cambio.de) + '</span><span class="a" aria-hidden="true">' + esc(f.cambio.a) + '</span></span>');
@@ -233,10 +245,6 @@ h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
     if (f.aviso) h += '<div class="regalo aviso">' + svg(ICONOS.reloj, 22) + '<p>' + rico(f.aviso) + '</p></div>';
     if (f.regalo) h += '<div class="regalo">' + svg(ICONOS.regalo, 22) + '<p>' + rico(f.regalo) + '</p></div>';
     if (f.texto) h += '<p>' + rico(f.texto) + '</p>';
-    if (cierre) {
-      h += '<div class="cuenta-t">Termina en</div>';
-      h += '<div class="cuenta" id="cuenta"><div><b id="cd">--</b><span>días</span></div><div><b id="ch">--</b><span>horas</span></div><div><b id="cm">--</b><span>min</span></div><div><b id="cs">--</b><span>seg</span></div></div>';
-    }
     h += '<a class="boton-fuego" href="' + esc(f.url) + '" rel="noopener">' + esc(f.boton) + svg(ICONOS.flecha, 18) + '</a>';
     var nota = f.nota || '';
     if (cierre) nota += (nota ? ' ' : '') + 'Termina el ' + cierre.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' }) + ', ' + cierre.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
@@ -342,7 +350,7 @@ h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
     var tic = function () {
       var s = Math.floor((cierre.getTime() - Date.now()) / 1000);
       if (s <= 0) { location.reload(); return; }
-      document.getElementById('cd').textContent = Math.floor(s / 86400);
+      var dd = Math.floor(s / 86400); document.getElementById('cd').textContent = dd; document.querySelector('.cd-dias').style.display = dd ? '' : 'none';
       document.getElementById('ch').textContent = dos(Math.floor(s % 86400 / 3600));
       document.getElementById('cm').textContent = dos(Math.floor(s % 3600 / 60));
       document.getElementById('cs').textContent = dos(s % 60);

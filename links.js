@@ -27,11 +27,11 @@ window.MALACA = {
     activo: true,
     enfoque: true, // al entrar, la página se desliza sola hasta este bloque
     marca: { imagen: "img/ableton-para-la-educacion.png", texto: "Ableton para la educación" },
-    etiqueta: "Último día",
+    etiqueta: "Últimas horas",
     // {cambio} es el número que se tacha y se transforma (de -> a)
     titulo: "Ableton Live {cambio} Suite <em>a precio de locura</em>",
     cambio: { de: "12", a: "13" },
-    texto: "Llenas el formulario y tu código llega al momento por correo y WhatsApp. <em>Válido hasta el 12 de diciembre.</em>",
+    texto: "Llenas el formulario y tu código llega al momento por correo y WhatsApp. <em>Solo hoy.</em>",
     moneda: "USD",
     precios: [
       { nombre: "Comprar", detalle: "Licencia completa", antes: 749, ahora: 168, pide: "Pedir cupón" },
