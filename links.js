@@ -42,18 +42,19 @@ window.MALACA = {
     regalo: "Con Live 12 Suite, la actualización a <em>Live 13</em> va de regalo cuando salga.",
     boton: "Pedir mi cupón",
     url: "https://docs.google.com/forms/d/1UMLR9AyD76Nm3nsVW6y_z4GAAVff1n2fXrC73DL-hKo",
-    cierre: "2026-12-12T23:59:00-06:00",
+    cierre: "2026-12-12T23:50:00-06:00",
     nota: "Para estudiantes de Latinoamérica que puedan comprobarlo. Aplican restricciones.",
 
     // Al llegar el cierre, el bloque cambia solo a esto (vacío = el bloque se oculta)
     despues: {
       etiqueta: "Lista de espera",
-      texto: "La promoción cerró. Llena el formulario para apartar tu lugar en la siguiente. <em>Pronto tendremos novedades.</em>",
+      texto: "La campaña cerró y <em>no hay cupones hasta nuevo aviso</em>. Regístrate para quedar en la lista de espera de novedades. Mientras tanto, sígueme en <em>@malacamusic</em>: ahí estaré publicando.",
       precios: [
-        { nombre: "Comprar", detalle: "Licencia completa", antes: 749, ahora: 168, estado: "Lista de espera", pide: "Apartar mi lugar" },
-        { nombre: "Actualizar", detalle: "Desde una Suite anterior", antes: 229, ahora: 90, aprox: true, estado: "Lista de espera", pide: "Apartar mi lugar" }
+        { nombre: "Comprar", detalle: "Licencia completa", antes: 749, ahora: 168, estado: "Sin cupones por ahora", pide: "Avisarme" },
+        { nombre: "Actualizar", detalle: "Desde una Suite anterior", antes: 229, ahora: 90, aprox: true, estado: "Sin cupones por ahora", pide: "Avisarme" }
       ],
-      boton: "Apartar mi lugar",
+      regalo: "",
+      boton: "Entrar a la lista de espera",
       cierre: ""
     }
   },
