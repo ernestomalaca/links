@@ -16,7 +16,8 @@ window.MALACA = {
   sello: { imagen: "img/ableton-certified-trainer-blanco.svg", texto: "Ableton Certified Trainer" },
 
   redes: [
-    { red: "instagram", url: "https://instagram.com/malacamusiclab" },
+    { red: "instagram", url: "https://instagram.com/malacamusic", nombre: "Instagram @malacamusic (Ernesto)" },
+    { red: "instagram", url: "https://instagram.com/malacamusiclab", nombre: "Instagram @malacamusiclab" },
     { red: "youtube", url: "https://youtube.com/@malacamusiclab" },
     { red: "tiktok", url: "https://tiktok.com/@malacamusiclab" },
     { red: "whatsapp", url: "https://wa.me/525518047945" }

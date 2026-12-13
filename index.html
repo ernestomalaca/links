@@ -203,7 +203,7 @@ h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
   if (D.redes && D.redes.length) {
     h += '<nav class="redes" aria-label="Redes">';
     D.redes.forEach(function (r) {
-      h += '<a href="' + esc(r.url) + '" aria-label="' + esc(r.red) + '" rel="noopener">' + svg(ICONOS[r.red] || ICONOS.flecha, 20) + '</a>';
+      h += '<a href="' + esc(r.url) + '" aria-label="' + esc(r.nombre || r.red) + '"' + (r.nombre ? ' title="' + esc(r.nombre) + '"' : '') + ' rel="noopener">' + svg(ICONOS[r.red] || ICONOS.flecha, 20) + '</a>';
     });
     h += '</nav>';
   }
