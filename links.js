@@ -28,11 +28,11 @@ window.MALACA = {
     activo: true,
     enfoque: true, // al entrar, la página se desliza sola hasta este bloque
     marca: { imagen: "img/ableton-para-la-educacion.png", texto: "Ableton para la educación" },
-    etiqueta: "Últimas horas",
+    etiqueta: "Volvieron los cupones",
     // {cambio} es el número que se tacha y se transforma (de -> a)
     titulo: "Ableton Live {cambio} Suite <em>a precio de locura</em>",
     cambio: { de: "12", a: "13" },
-    texto: "Llenas el formulario y tu código llega al momento por correo y WhatsApp. <em>Solo hoy.</em>",
+    texto: "Última oportunidad del año: llenas el formulario y tu código llega al momento por correo y WhatsApp. <em>Hasta el 31 de diciembre.</em>",
     moneda: "USD",
     precios: [
       { nombre: "Comprar", detalle: "Licencia completa", antes: 749, ahora: 168, pide: "Pedir cupón" },
@@ -42,8 +42,8 @@ window.MALACA = {
     aviso: "",
     regalo: "Con Live 12 Suite, la actualización a <em>Live 13</em> va de regalo cuando salga.",
     boton: "Pedir mi cupón",
-    url: "https://docs.google.com/forms/d/1UMLR9AyD76Nm3nsVW6y_z4GAAVff1n2fXrC73DL-hKo",
-    cierre: "2026-12-12T23:50:00-06:00",
+    url: "https://forms.gle/LKuNebaq8XGT9iuUA",
+    cierre: "2026-12-31T23:59:00-06:00",
     nota: "Para estudiantes de Latinoamérica que puedan comprobarlo. Aplican restricciones.",
 
     // Al llegar el cierre, el bloque cambia solo a esto (vacío = el bloque se oculta)
