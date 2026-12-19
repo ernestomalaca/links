@@ -221,7 +221,9 @@ h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.1}
     h += '<section class="fuego" aria-label="Destacado">';
     if (f.marca && f.marca.imagen) h += '<div class="fuego-marca"><img src="' + esc(f.marca.imagen) + '" alt="' + esc(f.marca.texto) + '"></div>';
     if (cierre) {
-      h += '<div class="urge"><div class="urge-t"><span class="punto"></span>Cierra hoy a las 11:59 p.m. (CDMX)</div>';
+      var hoyMX = function (d) { return d.toLocaleDateString('es-MX', { timeZone: 'America/Mexico_City' }); };
+      var urgeT = hoyMX(cierre) === hoyMX(new Date()) ? 'Cierra hoy a las ' : 'Cierra el ' + cierre.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', timeZone: 'America/Mexico_City' }).replace('.', '') + ', ';
+      h += '<div class="urge"><div class="urge-t"><span class="punto"></span>' + urgeT + '11:59 p.m. (CDMX)</div>';
       h += '<div class="cuenta" id="cuenta"><div class="cd-dias"><b id="cd">--</b><span>días</span></div><div><b id="ch">--</b><span>horas</span></div><i>:</i><div><b id="cm">--</b><span>min</span></div><i>:</i><div><b id="cs">--</b><span>seg</span></div></div></div>';
     }
     h += '<div class="fuego-arriba"><div class="vivo"><span class="punto"></span>' + esc(f.etiqueta) + '</div>' + svg(ICONOS.flama, 28, 'flama') + '</div>';
